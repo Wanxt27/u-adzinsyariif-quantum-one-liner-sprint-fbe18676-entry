@@ -5,14 +5,15 @@
 // and deterministic: every run writes the same bytes.
 // Node 22, stdlib only.
 //
-// v1: the qubit that cannot commit — three years "almost decided",
-// every measurement collapses it into a different excuse, and HR
-// will not let anyone observe the review.
+// v2: tighter and one twist sharper — "almost deciding" keeps the
+// qubit mid-thought, the collapse now lands on a brand-new excuse
+// every time, and the punchline turns the observation itself into
+// the thing that makes the review worse.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE: string =
-  "My qubit has been 'almost decided' for three years now — every time I measure it, it collapses into a different excuse, and HR says I can't observe it without ruining the review.";
+  "My qubit has spent three years 'almost deciding' — every time I measure it, it collapses into a brand-new excuse, and HR says observing it only makes the review worse.";
 
 const outDir: string = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
@@ -33,10 +34,10 @@ if (back.trim().length === 0) throw new Error("entry.txt is only white space");
 if (back.includes("\n")) throw new Error("entry.txt must be a single line");
 const required: string[] = [
   "qubit", // the voice: a quantum computer talking about itself
-  "almost decided", // the setup: three years of not committing
+  "almost deciding", // the setup: three years of not committing
   "measure", // the measurement that ruins everything
-  "collapses into a different excuse", // the turn: observation changes the answer
-  "HR says I can't observe it without ruining the review", // the punchline, on the last few words
+  "collapses into a brand-new excuse", // the turn: observation changes the answer
+  "HR says observing it only makes the review worse", // the punchline, on the last few words
 ];
 for (const part of required) {
   if (!back.includes(part)) throw new Error(`entry.txt is missing required part: ${part}`);
